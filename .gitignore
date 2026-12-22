@@ -1,0 +1,4 @@
+.workbuddy/
+.wbapp_*.genie
+.gh_auth*.log
+.gh_auth*.log.err

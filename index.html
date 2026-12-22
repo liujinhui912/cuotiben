@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>错题本</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #F7F8F6;
+      color: #2C332E;
+    }
+    .box { text-align: center; padding: 24px; }
+    h1 { color: #3B6648; margin-bottom: 8px; font-size: 28px; }
+    p { color: #6b756c; margin: 8px 0; }
+    .links { margin-top: 20px; }
+    a {
+      display: inline-block;
+      margin: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #4A7C59;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a.alt { background: #E1EDE6; color: #3B6648; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>错题本</h1>
+    <p id="msg">正在为你打开合适的版本…</p>
+    <div class="links">
+      <a href="pc.html">桌面版</a>
+      <a class="alt" href="mobile.html">移动版</a>
+    </div>
+  </div>
+  <script>
+    var narrow = window.matchMedia('(max-width: 768px)').matches;
+    var target = narrow ? 'mobile.html' : 'pc.html';
+    document.getElementById('msg').textContent =
+      '即将打开' + (narrow ? '移动版' : '桌面版') + '，也可手动选择：';
+    location.replace(target);
+  </script>
+</body>
+</html>
